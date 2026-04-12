@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Guitar Triad & Tetrad Maker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ギターのトライアド（三和音）とテトラッド（四和音）のボイシングを視覚化し、練習をサポートするためのツールです。
 
-Currently, two official plugins are available:
+## 🚀 クイックスタート (エージェント・開発者向け)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+このプロジェクトを起動するための最短手順です。
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. 依存関係のインストール
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. 開発サーバーの起動
+この環境（Antigravity/Mac）では、パスを通すために対話型シェル経由で実行することを推奨します。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+zsh -i -c "npm run dev"
 ```
+
+起動後、通常は [http://localhost:5173/](http://localhost:5173/) (ポートが使用中の場合は 5174 等) でアプリが立ち上がります。
+
+## 🛠️ 技術スタック
+- **Frontend**: React 19 + TypeScript
+- **Bundler**: Vite
+- **Styling**: Tailwind CSS 4
+- **Audio**: Tone.js (コードの再生用)
+
+## 💡 エージェントへのヒント
+- **環境変数の注意**: `npm` が見つからない場合は、必ず `zsh -i -c` を使用してパスを読み込ませてください。
+- **ポートの確認**: すでに他のセッションで起動している場合、ポートが 5174 以降にずれることがあります。出力ログを確認して正確な URL を特定してください。
+- **主要なファイル構造**:
+  - `src/App.tsx`: メインロジックとレイアウト
+  - `src/lib/musicTheory.ts`: 度数計算やボイシング算出のコアロジック
+  - `src/components/`: UIコンポーネント
+
+## 🎸 カスタムボイシングについて
+
+本ツールでは、ギター特有のボイシング構造（弦の組み合わせ）を考慮したスケールおよびコード表示に対応しています。
+
+### トライアド (3和音)
+- **クローズド・トライアド**: 隣接する3本の弦を使用する基本的な形。（弦セット: `1-2-3`, `2-3-4`, `3-4-5`, `4-5-6`）
+- **オープン・トライアド**: クローズドの真ん中の音を1オクターブ移動させた、広がりを持った響きの形。（弦セット: `1-2-4`, `2-3-5`, `3-4-6`）
+
+### テトラッド (4和音)
+- **Drop 2 (ドロップ2)**: クローズドボイシングの上から2番目の音を1オクターブ下げたもの。ギターで最もポピュラーなボイシングで、隣接する4弦を使用します。（弦セット: `1-2-3-4`, `2-3-4-5`, `3-4-5-6`）
+- **Drop 3 (ドロップ3)**: クローズドの上から3番目の音を1オクターブ下げたもの。1本弦を飛ばすフォームになります。（弦セット: `1-2-3-5`, `2-3-4-6`）
+- **Drop 2&4 (ドロップ2&4)**: クローズドの上から2番目と4番目の音を1オクターブ下げたもの。指板を広く使い、よりモダンな響きを得られます。（弦セット: `1-2-4-5`, `2-3-5-6`）

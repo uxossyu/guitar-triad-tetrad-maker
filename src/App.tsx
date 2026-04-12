@@ -12,7 +12,6 @@ import { findValidVoicings } from './lib/voicingLogic';
 import type { Voicing } from './lib/voicingLogic';
 import { ControlPanel } from './components/ControlPanel';
 import { StringGroupSelector } from './components/StringGroupSelector';
-import { ChordInfo } from './components/ChordInfo';
 import { DegreeOverlay } from './components/DegreeOverlay';
 
 function App() {
@@ -20,7 +19,6 @@ function App() {
   const [selectedChordType, setSelectedChordType] = useState<ChordType>("Major");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("degree");
   const [activeStrings, setActiveStrings] = useState<ValidString[]>([1, 2, 3]);
-  const [targetRootString, setTargetRootString] = useState<ValidString | null>(null);
   const [showDegreeOverlay, setShowDegreeOverlay] = useState<boolean>(false);
   
   // View Modes: 'pattern' (no open), 'pattern-open' (with open), 'all' (all tones)
@@ -54,13 +52,13 @@ function App() {
       selectedRoot, 
       selectedChordType, 
       activeStrings, 
-      targetRootString, 
+      null, 
       FRET_COUNT, 
       viewMode === 'pattern-open'
     );
     setSelectedPatternIndex(0); 
     return voicings;
-  }, [selectedRoot, selectedChordType, activeStrings, targetRootString, viewMode]);
+  }, [selectedRoot, selectedChordType, activeStrings, viewMode]);
 
   const currentVoicing = validVoicings[selectedPatternIndex] || null;
 
@@ -88,7 +86,7 @@ function App() {
           label: getLabel(displayMode, v.note, v.interval),
           colorType: getColorForInterval(v.interval),
           isHighlighted: true,
-          isTargetRoot: v.interval === "1" && v.stringNum === targetRootString,
+          isTargetRoot: false,
           onClick: () => playNote(v.note, v.stringNum, v.fret)
         });
       });
@@ -102,14 +100,6 @@ function App() {
           positions.forEach(fret => {
             let isHighlighted = true;
             let isTargetRoot = false;
-
-            if (targetRootString !== null && interval === "1") {
-              if (stringNum === targetRootString) {
-                isTargetRoot = true;
-              } else {
-                isHighlighted = false;
-              }
-            }
 
             newMarkers.push({
               stringNum,
@@ -126,7 +116,7 @@ function App() {
     }
 
     return newMarkers;
-  }, [selectedRoot, selectedChordType, activeStrings, targetRootString, displayMode, patternMode, currentVoicing]);
+  }, [selectedRoot, selectedChordType, activeStrings, displayMode, patternMode, currentVoicing]);
 
   return (
     <div className="min-h-screen py-8 px-4 flex flex-col gap-6">
@@ -150,8 +140,6 @@ function App() {
       <StringGroupSelector 
         activeStrings={activeStrings}
         setActiveStrings={setActiveStrings}
-        targetRootString={targetRootString}
-        setTargetRootString={setTargetRootString}
       />
 
       {/* Voicing Pattern Navigator */}
@@ -218,12 +206,6 @@ function App() {
       <GuitarFretboard 
         markers={markers} 
         activeStrings={activeStrings} 
-      />
-
-      <ChordInfo 
-        root={selectedRoot}
-        chordType={selectedChordType}
-        markers={markers}
       />
 
       <DegreeOverlay 

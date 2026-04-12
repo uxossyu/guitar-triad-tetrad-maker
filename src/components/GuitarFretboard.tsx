@@ -43,10 +43,10 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
   // Let's render 1 (High E) at the top, 6 (Low E) at the bottom.
   
   // Sizing constants
-  const stringSpacing = 30;
-  const fretWidth = 60;
-  const topPadding = 20;
-  const leftPadding = 40;
+  const stringSpacing = 44;
+  const fretWidth = 70;
+  const topPadding = 30;
+  const leftPadding = 50;
   
   const width = leftPadding + (fretCount * fretWidth) + 20;
   const height = topPadding * 2 + (5 * stringSpacing);
@@ -72,9 +72,9 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
           <text
             key={`fret-text-${i}`}
             x={x - (fretWidth / 2)}
-            y={height + 15}
+            y={height + 20}
             fill="#9CA3AF"
-            fontSize="12"
+            fontSize="16"
             textAnchor="middle"
           >
             {i}
@@ -108,13 +108,21 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
     return strings.map((stringNum, idx) => {
       const y = topPadding + (idx * stringSpacing);
       const isActive = activeStrings.includes(stringNum);
+      const isRootString = markers.some(m => m.stringNum === stringNum && m.colorType === "root" && m.isHighlighted && activeStrings.includes(m.stringNum));
+      
+      let stringColor = isActive ? "#9CA3AF" : "#4B5563";
+      if (isRootString) stringColor = COLOR_MAP.root;
+
+      let textColor = isActive ? "#E5E7EB" : "#6B7280";
+      if (isRootString) textColor = COLOR_MAP.root;
+
       return (
         <g key={`string-group-${stringNum}`}>
            <text
-            x={15}
-            y={y + 4}
-            fill={isActive ? "#E5E7EB" : "#6B7280"}
-            fontSize="12"
+            x={20}
+            y={y + 5}
+            fill={textColor}
+            fontSize="14"
             fontWeight="bold"
             textAnchor="middle"
           >
@@ -125,8 +133,8 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
             y1={y}
             x2={width - 20}
             y2={y}
-            stroke={isActive ? "#9CA3AF" : "#4B5563"}
-            strokeWidth={1 + (idx * 0.3)} // Lower strings are thicker
+            stroke={stringColor}
+            strokeWidth={(1 + (idx * 0.3)) + (isRootString ? 1.5 : 0)} 
           />
         </g>
       );
@@ -157,7 +165,7 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
               <circle 
                 cx={cx} 
                 cy={cy} 
-                r={12} 
+                r={16} 
                 fill="transparent"
                 stroke={getHighlightColor(marker.colorType, effectivelyHighlighted)}
                 strokeWidth={3}
@@ -165,7 +173,7 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
               <circle 
                 cx={cx} 
                 cy={cy} 
-                r={6} 
+                r={8} 
                 fill={getHighlightColor(marker.colorType, effectivelyHighlighted)}
                 className="opacity-50"
               />
@@ -175,7 +183,7 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
             <circle 
               cx={cx} 
               cy={cy} 
-              r={marker.isTargetRoot ? 14 : 12} 
+              r={marker.isTargetRoot ? 18 : 16} 
               fill={getHighlightColor(marker.colorType, effectivelyHighlighted)}
               stroke={marker.isTargetRoot ? "#FFFFFF" : "#1F2937"}
               strokeWidth={marker.isTargetRoot ? 3 : 2}
@@ -184,9 +192,9 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
           )}
           <text
             x={cx}
-            y={cy + 4}
+            y={cy + 6}
             fill={marker.fret === 0 ? "#E5E7EB" : "#FFFFFF"}
-            fontSize={marker.isTargetRoot ? "11" : "10"}
+            fontSize="16"
             fontWeight="bold"
             textAnchor="middle"
           >
@@ -201,8 +209,8 @@ export const GuitarFretboard: React.FC<GuitarFretboardProps> = ({
     <div className="w-full flex justify-center overflow-x-auto p-4 select-none">
       <svg 
         width={width} 
-        height={height + 25} 
-        viewBox={`0 0 ${width} ${height + 25}`} 
+        height={height + 30} 
+        viewBox={`0 0 ${width} ${height + 30}`} 
         className="bg-gray-900 rounded-lg shadow-xl"
       >
         {renderPositionMarkers()}

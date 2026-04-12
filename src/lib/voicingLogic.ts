@@ -88,11 +88,8 @@ export const findValidVoicings = (
       if (maxF - minF > 3) return false; 
     }
 
-    // String span check: limit to 4-string span (e.g., strings 1 to 4 is OK, 1 to 5 is NOT)
-    const strings = voicing.map(v => v.stringNum);
-    const minS = Math.min(...strings);
-    const maxS = Math.max(...strings);
-    if (maxS - minS > 3) return false;
+    // String span check is removed because activeStrings explicitly defines the valid strings used.
+    // Wide voicings like Drop 3 or Drop 2&4 use a span of 5 strings (e.g. 1-2-3-5).
 
     // Target root constraint
     if (targetRoot !== null) {
