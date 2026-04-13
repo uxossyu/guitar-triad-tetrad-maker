@@ -40,12 +40,6 @@ const OPEN_STRING_OCTAVES: Record<number, number> = {
 
 // Rough approximation to maintain ascending pitches correctly
 export const getScientificPitch = (note: string, stringNum: number, fret: number): string => {
-  let baseOctave = OPEN_STRING_OCTAVES[stringNum];
-  // Simplistic octave calculation based on standard tuning + fret
-  // 12 frets = 1 octave up
-  const octaveAdjustment = Math.floor((fret + getOpenStringSemitoneOffset(stringNum)) / 12);
-  const finalOctave = baseOctave + Math.floor(fret / 12);
-  
   // Actually, accurately calculating absolute pitch requires tracking the semitone from C0.
   // We'll keep it simple: String 6 E2 -> open=E2, fret 8=C3.
   // Standard tuning semitones from C0:
@@ -64,11 +58,6 @@ export const getScientificPitch = (note: string, stringNum: number, fret: number
   
   return `${cleanNoteName}${targetOctave}`;
 };
-
-function getOpenStringSemitoneOffset(stringNum: number) {
-  // Just a helper logic if needed, but absolute pitch calc is better
-  return 0;
-}
 
 export const playNote = async (note: string, stringNum: number, fret: number) => {
   if (!isInitialized) await initAudio();

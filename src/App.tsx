@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Note, ChordType, IntervalDegree } from './lib/musicTheory';
 import { getChordTones, getIntervalBetween, CHORD_INTERVALS } from './lib/musicTheory';
 import type { ValidString } from './lib/fretboard';
@@ -9,7 +9,6 @@ import { playNote, playChord } from './lib/audioEngine';
 import { GuitarFretboard } from './components/GuitarFretboard';
 import type { FretMarker, FretMarkerColor } from './components/GuitarFretboard';
 import { findValidVoicings } from './lib/voicingLogic';
-import type { Voicing } from './lib/voicingLogic';
 import { ControlPanel } from './components/ControlPanel';
 import { StringGroupSelector } from './components/StringGroupSelector';
 import { DegreeOverlay } from './components/DegreeOverlay';
@@ -28,22 +27,18 @@ function App() {
 
   // Derived states for logic
   const patternMode = viewMode !== 'all';
-  const allowOpenStrings = viewMode === 'pattern-open' || viewMode === 'all';
 
   // Sync ChordType with activeStrings length
   useEffect(() => {
-    const isTriad = activeStrings.length === 3;
-    const isTetrad = activeStrings.length === 4;
-    
     if (selectedChordType === "Custom") return;
     const intervalsCount = CHORD_INTERVALS[selectedChordType]?.length || 0;
 
-    if (isTriad && intervalsCount !== 3) {
+    if (activeStrings.length === 3 && intervalsCount !== 3) {
       setSelectedChordType("Major");
-    } else if (isTetrad && intervalsCount !== 4) {
+    } else if (activeStrings.length === 4 && intervalsCount !== 4) {
       setSelectedChordType("Maj7");
     }
-  }, [activeStrings.length]);
+  }, [activeStrings.length, selectedChordType]);
 
   // Calculate all valid playable voicings
   const validVoicings = useMemo(() => {

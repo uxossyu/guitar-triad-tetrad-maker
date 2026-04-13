@@ -59,8 +59,6 @@ export const findValidVoicings = (
     if (stringIdx === sortedStrings.length) {
       // Check if all intervals are represented (for triads/tetrads where strings matches tone count)
       const intervals = new Set(currentVoicing.map(v => v.interval));
-      const requiredIntervals = tones.length;
-      
       // If we have 3 strings and a 3-note chord, we want them to be distinct intervals usually
       // However, some voicings have doublings. For triads on 3 strings, we usually want R, 3, 5.
       if (intervals.size === Math.min(activeStrings.length, tones.length)) {

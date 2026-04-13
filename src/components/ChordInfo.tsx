@@ -1,7 +1,7 @@
 import React from "react";
 import type { Note, ChordType } from "../lib/musicTheory";
 import { getChordTones, CHORD_INTERVALS } from "../lib/musicTheory";
-import { getLabel } from "../lib/degreeLabels";
+
 import type { FretMarker } from "./GuitarFretboard";
 
 interface ChordInfoProps {

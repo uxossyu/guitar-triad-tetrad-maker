@@ -15,9 +15,6 @@ export const StringGroupSelector: React.FC<StringGroupSelectorProps> = ({
   activeStrings,
   setActiveStrings,
 }) => {
-  const isTriad = activeStrings.length === 3;
-  const isTetrad = activeStrings.length === 4;
-
   const handleGroupSelect = (groupStr: string) => {
     const strings = groupStr.split('-').map(Number) as ValidString[];
     setActiveStrings(strings);
